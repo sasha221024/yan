@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Свадебное приглашение</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    background: #f8f8f6;
+    color: #2b2b2b;
+    scroll-behavior: smooth;
+}
+
+/* КОНВЕРТ */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.envelope {
+    width: 260px;
+    height: 160px;
+    background: #fff;
+    position: relative;
+    cursor: pointer;
+    border: 1px solid #ddd;
+    transition: 0.5s;
+}
+
+.envelope:before {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-bottom: 80px solid #eaeaea;
+    top: -80px;
+    left: 0;
+    transition: 0.5s;
+}
+
+.opened:before {
+    transform: rotateX(180deg);
+    top: -10px;
+}
+
+.letter {
+    position: absolute;
+    width: 90%;
+    height: 90%;
+    background: #fff;
+    top: 5%;
+    left: 5%;
+    text-align: center;
+    opacity: 0;
+    transition: 0.5s;
+    padding-top: 20px;
+}
+
+.opened .letter {
+    opacity: 1;
+}
+
+.names {
+    font-family: 'Great Vibes', cursive;
+    font-size: 32px;
+}
+
+.date {
+    margin-top: 10px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 24px;
+}
+
+.btn {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: 1px solid #aaa;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* СЕКЦИИ */
+.section {
+    padding: 60px 20px;
+    max-width: 700px;
+    margin: auto;
+    text-align: center;
+}
+
+.title {
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.text {
+    line-height: 1.6;
+    color: #555;
+}
+
+/* АНИМАЦИЯ */
+.fade {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 1s;
+}
+
+.fade.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b1c1b.mp3" type="audio/mp3">
+</audio>
+
+<section class="hero">
+    <div class="envelope" onclick="openEnvelope(this)">
+        <div class="letter">
+            <div class="names">Анатолий & Александра</div>
+            <div class="date">10.08.2026</div>
+            <button class="btn">Подтвердить участие</button>
+        </div>
+    </div>
+</section>
+
+<section class="section fade">
+    <div class="title">Наша история</div>
+    <div class="text">
+        Познакомились мы в соц сети когда я был в армии. Общались мы по телефону.
+        Когда приехал, Александра меня встретила с поезда и начали мы нашу любовную историю.
+    </div>
+</section>
+
+<section class="section fade">
+    <div class="title">Детали</div>
+    <div class="text">
+        <b>Дата и время:</b>
+
+        10.08.2026 17:00
+
+        <b>Место:</b>
+
+        г.Омск Ресторан Гурман
+
+        <b>Дресс-код:</b>
+
+        оливковый цвет, нежный, белый
+
+        <b>Формат свадьбы:</b>
+
+        выездная регистрация + банкет + торт и заканчивания торжества
+    </div>
+</section>
+
+<script>
+function openEnvelope(el) {
+    el.classList.add("opened");
+    document.getElementById("music").play();
+}
+
+// АНИМАЦИЯ ПРИ СКРОЛЛЕ
+const faders = document.querySelectorAll('.fade');
+
+window.addEventListener('scroll', () => {
+    faders.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+            el.classList.add('visible');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
